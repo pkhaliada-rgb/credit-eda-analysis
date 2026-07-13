@@ -1,0 +1,63 @@
+# ============================================================
+# Credit EDA — Central Configuration
+# ============================================================
+
+dataset:
+  # Kaggle dataset slug — this mirrors the well-known "Credit EDA Case Study"
+  # loan-application data (application_data.csv + previous_application.csv).
+  kaggle_slug: "mishra5001/credit-card"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+
+  # Main file: one row per loan application
+  primary_file: "application_data.csv"
+  # Secondary file: each applicant's previous loan applications (optional; script
+  # skips bivariate-with-history steps gracefully if this file isn't found)
+  secondary_file: "previous_application.csv"
+
+  # Column that marks default (1) vs repaid (0). Change this if you swap in a
+  # different credit dataset with a differently-named target column.
+  target_column: "TARGET"
+  applicant_id_column: "SK_ID_CURR"
+
+cleaning:
+  # Columns with more than this fraction missing are dropped entirely
+  missing_drop_threshold: 0.4
+  # Known sentinel/error values to treat as missing (dataset-specific).
+  # 365243 is a well-documented anomaly in DAYS_EMPLOYED in this dataset
+  # (used as a placeholder for "not employed").
+  sentinel_values:
+    DAYS_EMPLOYED: 365243
+
+analysis:
+  # Numeric columns to prioritize for univariate/bivariate plots.
+  # If a column isn't present in your dataset, it's skipped automatically.
+  key_numeric_columns:
+    - AMT_INCOME_TOTAL
+    - AMT_CREDIT
+    - AMT_ANNUITY
+    - DAYS_BIRTH
+    - DAYS_EMPLOYED
+    - CNT_CHILDREN
+
+  # Categorical columns to prioritize for bivariate-with-target plots
+  key_categorical_columns:
+    - NAME_CONTRACT_TYPE
+    - CODE_GENDER
+    - NAME_EDUCATION_TYPE
+    - NAME_FAMILY_STATUS
+    - NAME_INCOME_TYPE
+    - OCCUPATION_TYPE
+
+  # Max distinct categories to plot for a categorical column (avoids
+  # unreadable charts on high-cardinality columns)
+  max_categories_to_plot: 12
+
+  # Correlation heatmap: max number of numeric columns to include
+  # (keeps the heatmap readable on wide datasets)
+  max_correlation_columns: 20
+
+output:
+  figures_dir: "outputs/figures"
+  report_path: "outputs/report.md"
+  figure_dpi: 150
